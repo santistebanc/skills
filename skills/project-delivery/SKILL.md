@@ -62,6 +62,11 @@ Testing policy (owner decision, task #42), for every test you add or change:
 - End-to-end tests only for the main user flows that handle money or keep data safe.
 - Speed and frame-rate checks go only in the project's timing group, never in
   normal CI with short limits.
+- Each test in the normal test command finishes in under 2 seconds. Move a slower
+  test to the project's heavy level, with a one-line comment saying why.
+- Before adding a test, search for one that checks the same behavior and extend it.
+- The independent reviewer flags tests that duplicate another, add little value, or
+  break the 2-second budget.
 - Each real bug gets a test that fails before the fix and passes after it; put the
   task or bug id in the test name, and show both runs in the slice evidence.
 - Each project has one test command, and CI runs it on each push.
