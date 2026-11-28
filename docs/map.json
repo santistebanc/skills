@@ -4,6 +4,8 @@
     {"id": "project-delivery", "name": "Project delivery", "about": "Delivery rules for agents", "paths": ["skills/project-delivery"], "links": []},
     {"id": "project-showcase", "name": "Project showcase", "about": "README pictures and demo clips", "paths": ["skills/project-showcase"], "links": []},
     {"id": "task-mode", "name": "Task mode", "about": "Routes tasks and checks quota in T3", "paths": ["skills/task-mode"], "links": []},
+    {"id": "verify-candidate", "name": "Verify a candidate", "about": "Match check results to the exact commit", "paths": ["skills/verify-candidate"], "links": ["project-delivery"]},
+    {"id": "check-defect-fix", "name": "Check a defect fix", "about": "Show the same check fail before a fix and pass after it", "paths": ["skills/check-defect-fix"], "links": ["project-delivery"]},
     {"id": "sync", "name": "Sync scripts", "about": "Copy the skills to each agent", "paths": ["scripts"], "links": []},
     {"id": "decisions", "name": "App standard", "about": "The app standard and its decision records", "paths": ["docs/adr", "docs/app-standard.md"], "links": []},
     {"id": "app-ci", "name": "Shared checks and deploys", "about": "Reusable CI and deploy workflows and the Renovate preset for apps", "paths": [".github/workflows/app-checks.yml", ".github/workflows/app-deploy.yml", "renovate", "docs/app-ci.md"], "links": ["decisions"]},
