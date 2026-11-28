@@ -9,6 +9,7 @@
     {"id": "app-lab", "name": "Shared lab cases", "about": "Share lab case names and sample data with flows and tests", "paths": ["packages/app-lab", "docs/app-lab.md"], "links": ["decisions"]},
     {"id": "new-app", "name": "Start a standard app", "about": "Choose an app track, set up the shared kit and register the project", "paths": ["skills/new-app"], "links": ["decisions", "app-ci"]},
     {"id": "build-feature", "name": "Build a feature", "about": "Reuse components, cover screen states and check the affected flow", "paths": ["skills/build-feature"], "links": ["decisions", "app-ci"]},
+    {"id": "product-screen-design", "name": "Product screen design", "about": "Design and check web, showcase and Expo screens", "paths": ["skills/product-screen-design"], "links": ["decisions"]},
     {"id": "sync", "name": "Sync scripts", "about": "Copy the skills to each agent", "paths": ["scripts"], "links": []},
     {"id": "decisions", "name": "App standard", "about": "The app standard and its decision records", "paths": ["docs/adr", "docs/app-standard.md"], "links": []},
     {"id": "app-ci", "name": "Shared checks and deploys", "about": "Reusable CI and deploy workflows and the Renovate preset for apps", "paths": [".github/workflows/app-checks.yml", ".github/workflows/app-deploy.yml", "renovate", "docs/app-ci.md"], "links": ["decisions"]},
