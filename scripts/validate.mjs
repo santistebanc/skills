@@ -38,6 +38,7 @@ const checks = [
   ['service credential', /\b(?:sk-(?:proj-)?[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})\b/],
 ];
 walk(path.join(root, 'scripts'));
+walk(path.join(root, 'packages'));
 for (const file of files) {
   const text = fs.readFileSync(file, 'utf8');
   for (const [label, pattern] of checks) assert(!pattern.test(text), `${label} detected in ${path.relative(root, file)}`);
@@ -48,4 +49,5 @@ run(['--test', 'skills/task-mode/scripts/quota.test.mjs']);
 run(['--test', 'skills/project-showcase/scripts/capture-lib.test.mjs']);
 run(['--test', 'scripts/sync/sync.test.mjs', 'scripts/sync/mcp.test.mjs']);
 run(['scripts/skills-sync.mjs', 'help']);
+run(['--test', 'packages/app-lab/lab.test.mjs']);
 console.log(`Validated ${skills.length} skills and ${files.length} source files; syntax, publication scan, state and sync integration tests passed.`);
