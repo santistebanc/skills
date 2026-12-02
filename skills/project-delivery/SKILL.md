@@ -12,7 +12,7 @@ delivery enqueue --project ID --profile slice    # prints the job id
 delivery wait --id JOB    # one line; renews your claim; exit 0 passed, 1 failed/blocked, 2 run it again
 delivery evidence --kind screenshot --before before.png --after after.png --base BASE --commit SHA --out evidence.json
 delivery prepare --job JOB --base BASE --summary "..." --evidence evidence.json --risk yellow --risk-reason "..."
-delivery review draft --task N --out packet.md    # fill what it lists, then: delivery review submit --task N --file packet.md
+delivery review draft --task N --out packet.json    # fill what it lists, then: delivery review submit --task N --file packet.json
 delivery approve --kind slice --id SLICE --candidate DIGEST --owner-reference "owner's words + thread link"    # owner instruction only
 delivery integrate SLICE    # only after approve
 ```
