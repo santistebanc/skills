@@ -3,6 +3,24 @@ name: project-delivery
 description: Coordinate development across the owner's registered projects: claim work with thread references, checkpoint working branches, prepare verified slices, integrate exact owner-approved candidates, and prepare explicit releases using the private delivery coordinator.
 ---
 
+Usual command order for a code change (task work itself follows the agent-tasks skill):
+
+```
+delivery start --task N    # the claim; prints the worktree folder as root: work there
+git commit -m "..."    # the post-commit hook pushes and checkpoints; by hand: delivery checkpoint
+delivery enqueue --project ID --profile slice    # prints the job id
+delivery wait --id JOB    # one line; renews your claim; exit 0 passed, 1 failed/blocked, 2 run it again
+delivery evidence --kind screenshot --before before.png --after after.png --base BASE --commit SHA --out evidence.json
+delivery prepare --job JOB --base BASE --summary "..." --evidence evidence.json --risk yellow --risk-reason "..."
+delivery slices --project ID    # the slice id and its candidate digest
+delivery approve --kind slice --id SLICE --candidate DIGEST --owner-reference "owner's words + thread link"    # owner instruction only
+delivery integrate SLICE    # merges; closes the work, moves the task to review, removes merged folders
+```
+
+Do not write your own wait or heartbeat loops: `delivery wait` waits up to 9 minutes
+(fits a 10-minute tool limit; `--timeout 120` in a background shell). Use
+`delivery heartbeat` for other long pauses, and `delivery resume` after one that expired.
+
 Use `delivery --help`, `delivery projects` and `delivery work --project ID` before
 starting registered project work. Short work records are the normal context;
 read their linked threads only to resolve overlap, stale ownership or unclear
