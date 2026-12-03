@@ -3,7 +3,7 @@ name: agent-tasks
 description: Track a project outcome, claim available work, hand work to another agent, or ask the owner for a decision with Agent Tasks.
 ---
 
-Use the `tasks` MCP server for all task work. The `delivery` command line has the same actions with the same names (`list_tasks` is `delivery list-tasks`). Task links end with `#task-<id>`; pass the ID to `get_task`. For code changes, the project-delivery skill gives the code steps.
+Use the `tasks` MCP server for all task work. The `delivery` command line uses the same names for the actions it has (`list_tasks` is `delivery list-tasks`). Task links end with `#task-<id>`; pass the ID to `get_task`. For code changes, the project-delivery skill gives the code steps.
 
 1. **Find or make the task.** Search with `list_tasks` (`search`, `project`, `ready=true`) before `create_task`. Make one task for each result the owner can recognize. Write a short title (at most 60 characters) and describe where the result must be available. Write task text in ASD-STE100 Simplified Technical English. Use `edit_task` to change text, priority, parent or tags, and `link_tasks` with `blocked_by` when a task must wait for another one.
 2. **Claim it before you start.** A task has one claim: its work record. Claim with `claim_task`, or with `delivery start --task ID` for code changes. The claim gives a token and the branch name `wip/<task>-<title>`. If you claimed with `claim_task`, run `delivery start --task ID --token TOKEN` in a checkout of the project before you change code; it makes the worktree. Renew the claim every five minutes with `update_task` or `delivery heartbeat`. If an automatic T3 Code thread already has a claim, use the token in its first message.
