@@ -59,8 +59,6 @@ project's Playwright setup. `prepare` requires `--risk green|yellow|red`
 deleted things changed) and a one-line `--risk-reason`; git measures the size.
 Write the summary in 3 to 5 plain sentences: what changed, why, what to check.
 End your chat reply with the same card: risk, summary, size, evidence links.
-When the repository has `docs/map.json`, update it if a main part is added,
-removed or moved.
 
 Testing policy (owner decision, task #42), for every test you add or change:
 - Unit tests only for pure logic with many cases (calculations, parsers, pipelines,
