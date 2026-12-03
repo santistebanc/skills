@@ -9,33 +9,13 @@ read their linked threads only to resolve overlap, stale ownership or unclear
 intent. `delivery threads --project ID` finds historical thread references without
 loading transcripts. Keep the full thread link, ID and environment in each claim.
 
-Planned work lives in tasks: `delivery tasks --project ID --ready` lists what can
-start, `delivery task show|why ID` gives context and blockers. Each piece of work has
-a task. Record decisions and handoffs with
-`delivery task note`, and add discovered work as tasks, subtasks or `blocked_by`
-links instead of leaving it in chat. Hand a task over with a review packet:
-`delivery review draft --task ID --out FILE`, fill what it lists as missing (links,
-try-it steps, acceptance status with evidence, owner questions), then
-`delivery review submit --task ID --file FILE`; a bare status change to review is
-rejected. Integration keeps the packet. Each task has a review level
-(`auto | digest | owner`); lower one only with `delivery review level ID LEVEL --reason`.
-As an independent reviewer (never of your own task or packet), `delivery review accept
---task ID --reason` completes an auto/digest task with full evidence; anything else
-escalates to the owner, who accepts owner-level tasks in the dashboard or in a T3 Code chat.
-When the owner clearly accepts a task in review in a chat, record it (any level, also your
-own task): `delivery review owner-accept --task ID --thread-link LINK --said-on YYYY-MM-DD
---owner-words "quote"`, plus `--answer "N=answer"` for each open packet question (tasks MCP: `accept_task`, or
-`review_owner_accept`). Never use it without that owner yes. Only these acceptances set `done`;
-`task edit --status done` and `update_task` refuse it. Close a replaced or abandoned task
-with `delivery task close ID --reason TEXT [--replaced-by N]` (tasks MCP: `close_task` or
-`task_close`); that is not an acceptance. The `tasks` MCP tools reach the same tasks from
-any project; search before creating, pass your thread id on writes, and set
-`owner_requested` only when the owner asked for that task (others land in `inbox`).
+Task work (finding, creating, notes, questions to the owner, holds, review packets,
+acceptance and closing) follows the agent-tasks skill. This skill gives the code steps.
 
 Claim a task with `delivery start --task ID` before edits; run it in any checkout of
 the project. The work record is the only claim on a task. The system names the branch
 `wip/<task>-<title>`, makes or finds its worktree, and prints the folder as `root`: work
-there and do not make branches by hand. If you claimed with the tasks MCP `claim_task`,
+there and do not make branches by hand. If you claimed with `claim_task`,
 run `delivery start --task ID --token TOKEN` before code changes. `heartbeat` and
 `update_task` renew the same lease. Commit intended changes frequently; installed post-commit hooks push checkpoints
 and confirm the remote SHA. A failed push is local work, never published work.
@@ -108,9 +88,10 @@ portfolio checks, then commit and push portfolio `main` (this deploys the site).
 The owner granted standing approval for this portfolio push; report it, don't
 ask. If nothing visible or described changed, skip both refreshes and say so.
 
-Close integrated work and run cleanup from another checkout only after thread
-and process ownership are settled. Preserve unique artifacts first. Dirty,
-unintegrated, active or unreachable work stays cleanup-pending; expiration never
-authorizes deletion. Record cleanup disposition rather than silently retaining
-obsolete branches. Repository checks and product contracts remain authoritative
-for correctness; this skill supplies delivery coordination.
+Integration closes the work and moves its task to review. `delivery start`, `close`
+and `integrate` then remove merged, clean worktrees and branches by themselves (a
+recovery ref is kept); `delivery cleanup [--project ID] [--apply]` does the same on
+request. Dirty, unmerged, active or unreachable work stays and is reported for the
+owner; expiration never authorizes deletion. Repository checks and product
+contracts remain authoritative for correctness; this skill supplies delivery
+coordination.
