@@ -10,8 +10,8 @@ intent. `delivery threads --project ID` finds historical thread references witho
 loading transcripts. Keep the full thread link, ID and environment in each claim.
 
 Planned work lives in tasks: `delivery tasks --project ID --ready` lists what can
-start, `delivery task show|why ID` gives context and blockers. Pass `--task ID` to
-`delivery start` when a claim attempts a task. Record decisions and handoffs with
+start, `delivery task show|why ID` gives context and blockers. Each piece of work has
+a task. Record decisions and handoffs with
 `delivery task note`, and add discovered work as tasks, subtasks or `blocked_by`
 links instead of leaving it in chat. Hand a task over with a review packet:
 `delivery review draft --task ID --out FILE`, fill what it lists as missing (links,
@@ -32,8 +32,12 @@ with `delivery task close ID --reason TEXT [--replaced-by N]` (tasks MCP: `close
 any project; search before creating, pass your thread id on writes, and set
 `owner_requested` only when the owner asked for that task (others land in `inbox`).
 
-Work on `wip/` branches. Claim a specific task with `delivery start` before edits.
-Commit intended changes frequently; installed post-commit hooks push checkpoints
+Claim a task with `delivery start --task ID` before edits; run it in any checkout of
+the project. The work record is the only claim on a task. The system names the branch
+`wip/<task>-<title>`, makes or finds its worktree, and prints the folder as `root`: work
+there and do not make branches by hand. If you claimed with the tasks MCP `claim_task`,
+run `delivery start --task ID --token TOKEN` before code changes. `heartbeat` and
+`update_task` renew the same lease. Commit intended changes frequently; installed post-commit hooks push checkpoints
 and confirm the remote SHA. A failed push is local work, never published work.
 Use `heartbeat` during work; after a long pause use `resume`, which rejects a
 replaced owner. An unavailable coordinator permits existing local work but blocks
