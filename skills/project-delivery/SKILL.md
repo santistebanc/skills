@@ -20,6 +20,9 @@ delivery integrate SLICE    # merges; closes the work, moves the task to review,
 Do not write your own wait or heartbeat loops: `delivery wait` waits up to 9 minutes
 (fits a 10-minute tool limit; `--timeout 120` in a background shell). Use
 `delivery heartbeat` for other long pauses, and `delivery resume` after one that expired.
+Add `--step "..."` (at most 120 characters) to `heartbeat`, `resume` or `checkpoint` when your
+step changes, for example `delivery heartbeat --step "Fix the review findings"`. The dashboard
+shows it; without `--step` the last step stays.
 
 Use `delivery --help`, `delivery projects` and `delivery work --project ID` before
 starting registered project work. Short work records are the normal context;
