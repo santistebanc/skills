@@ -1,5 +1,6 @@
 {
   "parts": [
+    {"id": "agent-tasks", "name": "Agent tasks", "about": "How agents work with shared tasks", "paths": ["skills/agent-tasks"], "links": ["project-delivery"]},
     {"id": "grill-proto", "name": "Grill with prototypes", "about": "Asks questions with visual examples", "paths": ["skills/grill-proto"], "links": []},
     {"id": "project-delivery", "name": "Project delivery", "about": "Delivery rules for agents", "paths": ["skills/project-delivery"], "links": []},
     {"id": "project-showcase", "name": "Project showcase", "about": "README pictures and demo clips", "paths": ["skills/project-showcase"], "links": []},
