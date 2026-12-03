@@ -21,7 +21,11 @@ rejected. Integration keeps the packet. Each task has a review level
 (`auto | digest | owner`); lower one only with `delivery review level ID LEVEL --reason`.
 As an independent reviewer (never of your own task or packet), `delivery review accept
 --task ID --reason` completes an auto/digest task with full evidence; anything else
-escalates to the owner, who accepts owner-level tasks. The `tasks` MCP tools reach the same tasks from
+escalates to the owner, who accepts owner-level tasks in the dashboard or in a T3 Code chat.
+When the owner clearly accepts a task in review in a chat, record it (any level, also your
+own task): `delivery review owner-accept --task ID --thread-link LINK --said-on YYYY-MM-DD
+--owner-words "quote"`, plus `--answer "N=answer"` for each open packet question (MCP:
+`review_owner_accept`). Never use it without that owner yes. The `tasks` MCP tools reach the same tasks from
 any project; search before creating, pass your thread id on writes, and set
 `owner_requested` only when the owner asked for that task (others land in `inbox`).
 
