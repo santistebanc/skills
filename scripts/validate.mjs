@@ -46,6 +46,7 @@ for (const file of files) {
 }
 run(['--test', 'skills/project-showcase/scripts/capture-lib.test.mjs']);
 run(['--test', 'scripts/sync/sync.test.mjs', 'scripts/sync/mcp.test.mjs']);
+run(['--test', 'scripts/standard-check.test.mjs']);
 run(['scripts/skills-sync.mjs', 'help']);
 run(['--test', 'packages/app-lab/lab.test.mjs']);
 console.log(`Validated ${skills.length} skills and ${files.length} source files; syntax, publication scan, state and sync integration tests passed.`);
