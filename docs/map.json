@@ -4,7 +4,6 @@
     {"id": "grill-proto", "name": "Grill with prototypes", "about": "Asks questions with visual examples", "paths": ["skills/grill-proto"], "links": []},
     {"id": "project-delivery", "name": "Project delivery", "about": "Delivery rules for agents", "paths": ["skills/project-delivery"], "links": []},
     {"id": "project-showcase", "name": "Project showcase", "about": "README pictures and demo clips", "paths": ["skills/project-showcase"], "links": []},
-    {"id": "task-mode", "name": "Task mode", "about": "Routes tasks and checks quota in T3", "paths": ["skills/task-mode"], "links": []},
     {"id": "verify-candidate", "name": "Verify a candidate", "about": "Match check results to the exact commit", "paths": ["skills/verify-candidate"], "links": ["project-delivery"]},
     {"id": "check-defect-fix", "name": "Check a defect fix", "about": "Show the same check fail before a fix and pass after it", "paths": ["skills/check-defect-fix"], "links": ["project-delivery"]},
     {"id": "app-lab", "name": "Shared lab cases", "about": "Share lab case names and sample data with flows and tests", "paths": ["packages/app-lab", "docs/app-lab.md"], "links": ["decisions"]},

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Task Mode"
-  short_description: "Route tasks and choose suitable workspaces"
-  default_prompt: "Use $task-mode to enable task mode in this thread, route independent tasks, and choose whether to reuse a checkout or create a worktree."

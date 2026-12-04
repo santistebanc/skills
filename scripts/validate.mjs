@@ -44,8 +44,6 @@ for (const file of files) {
   for (const [label, pattern] of checks) assert(!pattern.test(text), `${label} detected in ${path.relative(root, file)}`);
   if (file.endsWith('.mjs') || file.endsWith('.js')) run(['--check', file]);
 }
-run(['--test', 'skills/task-mode/scripts/state.test.mjs']);
-run(['--test', 'skills/task-mode/scripts/quota.test.mjs']);
 run(['--test', 'skills/project-showcase/scripts/capture-lib.test.mjs']);
 run(['--test', 'scripts/sync/sync.test.mjs', 'scripts/sync/mcp.test.mjs']);
 run(['scripts/skills-sync.mjs', 'help']);

@@ -4,10 +4,9 @@ Personal, reusable skills for coding agents. Each folder under `skills/` contain
 
 | Skill | Purpose | Requirements |
 | --- | --- | --- |
-| [task-mode](skills/task-mode/) | Reconcile accumulated work, route parallel tasks, choose suitable checkouts and isolation, report progress, and integrate results. | T3 delegation tools, Git, Node.js; optional `airoute` CLI |
 | [grill-proto](skills/grill-proto/) | Explore decisions one question at a time in concise chat, with rich HTML examples, isolated prototypes, or app variants when useful. | Inline HTML support for examples (text fallback); runtime and worktree support for builds; subagent tools for parallel variants (sequential fallback) |
 
-The T3 workflow skills depend on their host's tools. Installing instructions alone does not install their external CLIs, configure accounts, or add a native task mode. Task-mode continuity follows the agent's instructions and saved state; it does not install a per-prompt hook.
+The T3 workflow skills depend on their host's tools. Installing instructions alone does not install their external CLIs or configure accounts.
 
 ## Install with automatic sync
 
@@ -27,7 +26,7 @@ node "$HOME/my-skills/scripts/skills-sync.mjs" target --add "/absolute/path/to/a
 node "$HOME/my-skills/scripts/skills-sync.mjs" sync
 ```
 
-Each OS user, WSL distribution, container or remote execution host has its own installation. Using another browser/phone to access an already configured T3 server does not need another installation. This does not alter T3's configuration or inject instructions into existing threads. Invoke skills using the host's syntax, such as `$task-mode`; a running thread may need to reload a skill or start a fresh session to pick up changes.
+Each OS user, WSL distribution, container or remote execution host has its own installation. Using another browser/phone to access an already configured T3 server does not need another installation. This does not alter T3's configuration or inject instructions into existing threads. Invoke skills using the host's syntax, such as `$grill-proto`; a running thread may need to reload a skill or start a fresh session to pick up changes.
 
 ### Shared MCP servers
 
@@ -71,7 +70,7 @@ Keep custom skills in `skills/<name>/`. Edit in the authoring clone, review the 
 npm test
 ```
 
-Validation checks skill entry points, JavaScript syntax, likely credentials and machine-specific paths, task-mode state recovery, and sync behavior (updates, new/removable skills, conflicts, crash recovery, scheduling definitions and offline fallback). GitHub Actions runs the same suite on Windows, Linux and macOS. Scheduler registration is performed by installation on each host; unit tests do not install jobs.
+Validation checks skill entry points, JavaScript syntax, likely credentials and machine-specific paths, and sync behavior (updates, new/removable skills, conflicts, crash recovery, scheduling definitions and offline fallback). GitHub Actions runs the same suite on Windows, Linux and macOS. Scheduler registration is performed by installation on each host; unit tests do not install jobs.
 
 Publish instructions, source code and synthetic examples only. Private career records, interview sessions, task ledgers, usage/account caches and credentials belong outside Git. Downloaded third-party skills and bundled provider skills are excluded; install those from their original authors.
 
