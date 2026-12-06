@@ -8,6 +8,7 @@ Usual command order for a code change (task work itself follows the agent-tasks 
 ```
 delivery start --task N    # the claim; prints the worktree folder as root: work there
 git commit -m "..."    # the post-commit hook pushes and checkpoints; by hand: delivery checkpoint
+delivery turn    # the merge turn: wait in line; exit 0 your turn (rebase if it says so), 2 run it again
 delivery enqueue --project ID --profile slice    # prints the job id
 delivery wait --id JOB    # one line; renews your claim; exit 0 passed, 1 failed/blocked, 2 run it again
 delivery evidence --kind screenshot --before before.png --after after.png --base BASE --commit SHA --out evidence.json
@@ -16,6 +17,13 @@ delivery slices --project ID    # the slice id and its candidate digest
 delivery approve --kind slice --id SLICE --candidate DIGEST --owner-reference "owner's words + thread link"    # owner instruction only
 delivery integrate SLICE    # merges; closes the work, moves the task to review, removes merged folders
 ```
+
+Take the merge turn with `delivery turn` before the last rebase and check, and only when
+the slice can merge right after that check (approved, or covered by a standing approval).
+While you hold it, no other slice of the project merges, so your base does not move; do
+not send hold messages to other threads. Merging, a closed work, a failed check, a lost
+claim or 45 minutes ends it; `delivery turn --leave` gives it up, `delivery turns --project ID`
+shows the line. If you must wait for the owner, get the approval first, then take the turn.
 
 Do not write your own wait or heartbeat loops: `delivery wait` waits up to 9 minutes
 (fits a 10-minute tool limit; `--timeout 120` in a background shell). Use
