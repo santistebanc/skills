@@ -1,6 +1,6 @@
 ---
 name: project-delivery
-description: Coordinate development across the owner's registered projects: claim work with thread references, checkpoint working branches, prepare verified slices, integrate exact owner-approved candidates, and prepare explicit releases using the private delivery coordinator.
+description: Coordinate development across the owner's registered projects: claim work with thread references, checkpoint working branches, prepare verified slices as pull requests, merge exact owner-approved candidates, and prepare explicit releases using the private delivery coordinator.
 ---
 
 Usual command order for a code change (task work itself follows the agent-tasks skill):
@@ -12,10 +12,9 @@ delivery turn    # the merge turn: wait in line; exit 0 your turn (rebase if it 
 delivery enqueue --project ID --profile slice    # prints the job id
 delivery wait --id JOB    # one line; renews your claim; exit 0 passed, 1 failed/blocked, 2 run it again
 delivery evidence --kind screenshot --before before.png --after after.png --base BASE --commit SHA --out evidence.json
-delivery prepare --job JOB --base BASE --summary "..." --evidence evidence.json --risk yellow --risk-reason "..."
-delivery slices --project ID    # the slice id and its candidate digest
-delivery approve --kind slice --id SLICE --candidate DIGEST --owner-reference "owner's words + thread link"    # owner instruction only
-delivery integrate SLICE    # merges; closes the work, moves the task to review, removes merged folders
+delivery prepare --job JOB --base BASE --summary "..." --evidence evidence.json --risk yellow --risk-reason "..."    # opens the PR; the task goes to review
+delivery slices --project ID    # the slice id; also reads the PR states from GitHub
+delivery merge SLICE --owner-words "..." --thread-link LINK --said-on YYYY-MM-DD    # owner instruction only; the task becomes done
 ```
 
 Take the merge turn with `delivery turn` before the last rebase and check, and only when
@@ -50,7 +49,7 @@ run `delivery start --task ID --token TOKEN` before code changes. `heartbeat` an
 and confirm the remote SHA. A failed push is local work, never published work.
 Use `heartbeat` during work; after a long pause use `resume`, which rejects a
 replaced owner. An unavailable coordinator permits existing local work but blocks
-new coordinated claims, integration and publication.
+new coordinated claims, merges and publication.
 
 For an identifiable feature or fix, enqueue the configured slice checks and
 prepare its acceptance evidence. Show the owner comparable before/after videos
@@ -92,12 +91,20 @@ Testing policy (owner decision, task #42), for every test you add or change:
 - A test that failed 3 or more times without a real bug, and cannot be made stable
   in one hour, is deleted; record the deletion in the task.
 
-Slice preparation is automatic; integration requires the owner's explicit
-approval of that exact candidate. Record its reference with `approve`, then
-`integrate`. Changed source, policy or integration base requires new checks and
-approval. WIP and slice integration never publish a public version. Approval
-commands are operated only after an actual owner instruction; they cannot infer
-consent from a passing test or this standing workflow authorization.
+A pull request is the review of a slice, and its merge accepts the task.
+`prepare` opens or updates the PR (label `slice`) with the change card as its text
+and moves the task to review. Some repositories are public: keep the summary free of
+private details (host names, home paths, private links, personal matters).
+Merge only on an actual owner instruction: `delivery merge` with the owner's words,
+the thread link and the date. It pushes the exact checked commit, GitHub marks the
+PR merged, and the task becomes done (with open packet questions it stays in review).
+It never infers consent from a passing test or this standing workflow authorization.
+`update_needed` means the integration branch moved: rebase, check again, prepare,
+then merge. A routine-rule merge (`approve_routine_merge`) leaves the task in review.
+A closed PR or `delivery request-changes` sends the task back to you: read the note
+on the task, fix, and prepare again. Never merge with the GitHub button; the tool
+records such a merge as outside the checks. WIP and slice merges never publish a
+public version.
 
 Releases start on owner request. Offer unreleased slices with evidence and
 dependencies; default to all. A subset is a separately assembled and verified
@@ -115,8 +122,8 @@ portfolio checks, then commit and push portfolio `main` (this deploys the site).
 The owner granted standing approval for this portfolio push; report it, don't
 ask. If nothing visible or described changed, skip both refreshes and say so.
 
-Integration closes the work and moves its task to review. `delivery start`, `close`
-and `integrate` then remove merged, clean worktrees and branches by themselves (a
+A merge closes the work. `delivery start`, `close`
+and `merge` then remove merged, clean worktrees and branches by themselves (a
 recovery ref is kept); `delivery cleanup [--project ID] [--apply]` does the same on
 request. Dirty, unmerged, active or unreachable work stays and is reported for the
 owner; expiration never authorizes deletion. Repository checks and product
