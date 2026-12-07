@@ -100,7 +100,7 @@ the thread link and the date. It pushes the exact checked commit, GitHub marks t
 PR merged, and the task becomes done (with open packet questions it stays in review).
 It never infers consent from a passing test or this standing workflow authorization.
 `update_needed` means the integration branch moved: rebase, check again, prepare,
-then merge. A routine-rule merge (`approve_routine_merge`) leaves the task in review.
+then merge. A routine-rule merge (`approve_routine_merge`) also makes the task done.
 A closed PR or `delivery request-changes` sends the task back to you: read the note
 on the task, fix, and prepare again. Never merge with the GitHub button; the tool
 records such a merge as outside the checks. WIP and slice merges never publish a
